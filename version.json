@@ -5,8 +5,8 @@
   "minHostVersion": "24.0",
   "zip": "https://github.com/Eutha026/eutha-toolbox/releases/latest/download/eutha-toolbox-1.0.2.zip",
   "zipFallback": "",
-  "sha256": "5a83acc18a2003d5c523a167403ca23d46ba1771fd4ed612de51386cd2b21cc4",
-  "size": 19431,
+  "sha256": "d806c224532ad9874c542802f42f97ac6ef2988c7bd250bdfefcfecb30a19a7e",
+  "size": 19411,
   "pubDate": "2026-12-04",
   "notes": "首个公开版：一键调起已装扩展/脚本，收录更好的旋转",
   "homepage": "https://github.com/Eutha026/eutha-toolbox"
