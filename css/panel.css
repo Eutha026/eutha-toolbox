@@ -54,6 +54,11 @@ button:active{transform:translateY(1px);}
   padding:14px; color:var(--fg2); text-align:center; line-height:1.7;
 }
 .err{color:var(--danger); text-align:left; font-size:11px; word-break:break-all;}
+#dirbar{
+  display:flex; align-items:center; gap:6px; min-width:0;
+  padding:5px 10px; background:var(--bg2); flex:0 0 auto;
+}
+#dirbar .path{font-size:10.5px; color:#6f7378; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1 1 auto;}
 #foot{
   display:flex; flex-direction:column; gap:4px; padding:6px 10px 5px;
   border-top:1px solid var(--line); background:var(--bg2); flex:0 0 auto;

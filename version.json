@@ -1,9 +1,9 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "插件收纳工具箱",
   "host": "ILST",
   "minHostVersion": "24.0",
-  "zip": "https://github.com/Eutha026/eutha-toolbox/releases/latest/download/eutha-toolbox-1.0.1.zip",
+  "zip": "https://github.com/Eutha026/eutha-toolbox/releases/latest/download/eutha-toolbox-1.0.2.zip",
   "zipFallback": "",
   "sha256": "5a83acc18a2003d5c523a167403ca23d46ba1771fd4ed612de51386cd2b21cc4",
   "size": 19431,
