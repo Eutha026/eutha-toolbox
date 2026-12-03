@@ -51,8 +51,16 @@ ZIP_SKIP = {"cache", ".git", "tests", "tools", "__pycache__", "dist"}
 
 
 # ---------------------------------------------------------------- 基础工具
-def say(msg=""):
-    print(msg, flush=True)
+def _safe_print(msg):
+    try:
+        print(msg, flush=True)
+    except UnicodeEncodeError:
+        enc = sys.stdout.encoding or "utf-8"
+        print(str(msg).encode(enc, "replace").decode(enc, "replace"), flush=True)
+
+
+def say(msg):
+    _safe_print(msg)
 
 
 def run(cmd, cwd=None, check=True, capture=True, stdin_text=None):
