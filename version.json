@@ -3,10 +3,10 @@
   "name": "插件收纳工具箱",
   "host": "ILST",
   "minHostVersion": "24.0",
-  "zip": "https://github.com/Eutha026/eutha-toolbox/releases/latest/download/eutha-toolbox-1.0.3.zip",
+  "zip": "https://github.com/Eutha026/eutha-toolbox/releases/latest/download/eutha-toolbox-1.0.4.zip",
   "zipFallback": "",
-  "sha256": "22198a49146ee5c8981f4f8752fae8c3d583e5f1429476cb64d95cc452f42939",
-  "size": 19469,
+  "sha256": "fc952f944348c90e633189167b47bf02382274d87a973567a6a4e32e74478ddc",
+  "size": 19716,
   "pubDate": "2026-12-04",
   "notes": "首个公开版：一键调起已装扩展/脚本，收录更好的旋转",
   "homepage": "https://github.com/Eutha026/eutha-toolbox"
