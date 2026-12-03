@@ -1,0 +1,13 @@
+{
+  "version": "0.10.0",
+  "name": "插件收纳工具箱",
+  "host": "ILST",
+  "minHostVersion": "24.0",
+  "zip": "https://github.com/Eutha026/eutha-toolbox/releases/latest/download/eutha-toolbox.zip",
+  "zipFallback": "",
+  "sha256": "",
+  "size": 0,
+  "pubDate": "2026-12-04",
+  "notes": "首个公开版：一键调起已装扩展/脚本，收录更好的旋转",
+  "homepage": "https://github.com/Eutha026/eutha-toolbox"
+}

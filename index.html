@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>插件收纳工具箱</title>
+<link rel="stylesheet" href="css/panel.css?v=0.10.0">
+</head>
+<body>
+  <header id="bar">
+    <div class="brand"><span class="dot"></span>插件收纳</div>
+    <div class="acts">
+      <button id="btn-refresh" title="重新扫描">刷新</button>
+    </div>
+  </header>
+
+  <div id="searchWrap">
+    <input id="q" type="text" placeholder="搜索功能…" autocomplete="off" spellcheck="false">
+  </div>
+
+  <main id="list">
+    <div class="empty">正在扫描…</div>
+  </main>
+
+  <footer id="foot">
+    <div class="frow">
+      <button id="btn-root" title="选择脚本目录">目录</button>
+      <span id="root-label" class="path"></span>
+    </div>
+    <div class="frow sub">
+      <span id="updMsg" class="upd-msg"></span>
+      <button id="btn-upd" class="mini" title="检查更新">检查更新</button>
+      <span id="ver" class="ver">v0.10.0</span>
+    </div>
+    <div class="sig">By Eutha &amp; 大肥鱼施工队 · ver 0.10</div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/core.js?v=0.10.0"></script>
+  <script src="js/update.js?v=0.10.0"></script>
+  <script src="js/main.js?v=0.10.0"></script>
+</body>
+</html>
