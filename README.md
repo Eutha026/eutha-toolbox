@@ -3,7 +3,7 @@
 > 把散落在 Illustrator 各处的面板、脚本收进一个常驻面板，点一下就打开。
 > By Eutha & 大肥鱼施工队 · ver 0.10
 
-![version](https://img.shields.io/badge/version-1.0.0-blue)
+![version](https://img.shields.io/badge/version-1.0.1-blue)
 
 ## 这是什么
 

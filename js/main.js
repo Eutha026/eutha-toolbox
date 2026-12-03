@@ -1,6 +1,6 @@
 /* 插件收纳工具箱 · CEP 面板
    By Eutha & 大肥鱼施工队 */
-var APP_VERSION = '1.0.0';
+var APP_VERSION = '1.0.1';
 (function () {
   'use strict';
 
@@ -305,7 +305,7 @@ var APP_VERSION = '1.0.0';
     btn.addEventListener('click', function () {
       if (pendingMeta) doUpdate(pendingMeta); else doCheck(false);
     });
-    if (Upd && Upd.NODE) setTimeout(function () { doCheck(true); }, 1500);
+    /* 不自动联网：只有用户点「检查更新」时才发请求 */
   }
 
   function bind() {
