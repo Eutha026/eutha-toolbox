@@ -1,6 +1,6 @@
 /* 插件收纳工具箱 · CEP 面板
    By Eutha & 大肥鱼施工队 */
-var APP_VERSION = '0.10.0';
+var APP_VERSION = '1.0.0';
 (function () {
   'use strict';
 
@@ -99,132 +99,21 @@ var APP_VERSION = '0.10.0';
     return dirs;
   }
 
-  function parseManifest(xml) {
-    try {
-      var doc = new DOMParser().parseFromString(xml, 'text/xml');
-      if (!doc || doc.getElementsByTagName('parsererror').length) return null;
-
-      var hosts = [].slice.call(doc.getElementsByTagName('Host'));
-      var ilst = hosts.some(function (h) {
-        return String(h.getAttribute('Name') || '').toUpperCase() === 'ILST';
-      });
-      if (!ilst) return null;
-
-      var exts = [].slice.call(doc.getElementsByTagName('Extension'));
-      var panelIds = [];
-      exts.forEach(function (e) {
-        var types = [].slice.call(e.getElementsByTagName('Type'));
-        var isPanel = types.some(function (t) {
-          return /^\s*Panel\s*$/i.test(t.textContent || '');
-        });
-        if (isPanel && e.getAttribute('Id')) panelIds.push(e.getAttribute('Id'));
-      });
-      if (!panelIds.length) return null;
-
-      var menu = '';
-      var menus = [].slice.call(doc.getElementsByTagName('Menu'));
-      for (var i = 0; i < menus.length; i++) {
-        var t = (menus[i].textContent || '').trim();
-        // 跳过 <Manifest> 菜单里的二级菜单项，取第一个看起来像面板名的
-        if (t && t.length < 40) { menu = t; break; }
-      }
-
-      var root = doc.documentElement;
-      var bundleId = (root && root.getAttribute('ExtensionBundleId')) || '';
-      var bundleName = (root && root.getAttribute('ExtensionBundleName')) || '';
-
-      return { ids: panelIds, menu: menu, bundle: bundleId || bundleName, name: bundleName };
-    } catch (e) { return null; }
-  }
-
-  function resolveName(raw, bundle, dir) {
-    var t = String(raw || '').trim();
-    if (t.charAt(0) === '%') {
-      var k = t.replace(/%/g, '');
-      if (/^[A-Za-z0-9_]+$/.test(k)) {
-        var friendly = TOKENS[k.toUpperCase()];
-        if (friendly) return friendly;
-        return '';                     // 未知 token，宁可不显示
-      }
-    }
-    if (t) return t;
-    if (bundle && bundle.indexOf('%') !== 0) return bundle;
-    return dir;
-  }
-
   function scanExtensions() {
-    var found = [], seen = {}, errors = [], log = [];
-    var dirs = extDirs();
-
-    dirs.forEach(function (base) {
-      var r = readDir(base);
-      if (!r.ok) {
-        errors.push(base + ' — ' + r.msg);
-        log.push('✗ ' + base + ' (' + r.msg + ')');
-        return;
-      }
-      log.push('✓ ' + base + ' — ' + r.data.length + ' 项');
-
-      r.data.forEach(function (name) {
-        var dir = base + '/' + name;
-        var xml = null;
-        var tries = ['CSXS/manifest.xml', 'csxs/manifest.xml', 'CSXS/Manifest.xml'];
-        for (var i = 0; i < tries.length; i++) {
-          var t = readText(dir + '/' + tries[i]);
-          if (t.ok) { xml = t.data; break; }
-        }
-        if (!xml) return;
-
-        var info = parseManifest(xml);
-        if (!info) return;
-
-        var id = info.ids[0];
-        if (!id || id === 'com.eutha.toolbox.panel') return;
-
-        var name2 = resolveName(info.menu, info.bundle, name);
-        if (!name2) return;
-
-        var key = String(info.bundle || id).toLowerCase();
-        if (seen[key]) return;
-        if (!SHOW_ADOBE && key.indexOf('com.adobe.') === 0) return;
-        seen[key] = 1;
-
-        found.push({ id: id, name: name2, tag: name });
-      });
+    var r = TB.scanExtensions({
+      dirs: extDirs(),
+      readDir: readDir,
+      readText: readText,
+      tokens: TOKENS,
+      showAdobe: SHOW_ADOBE,
+      selfId: 'com.eutha.toolbox.panel',
+      fallback: FALLBACK_EXT
     });
-
-    log.push('→ 可停靠面板 ' + found.length + ' 个');
-    if (!found.length) {
-      found = FALLBACK_EXT.map(function (x) { return { id: x.id, name: x.name, tag: '兜底' }; });
-    }
-    return { list: found, errors: errors, log: log };
+    return { list: r.list, errors: r.errors, log: r.log };
   }
 
   /* ---------------- 脚本扫描 ---------------- */
-  function scanScripts(root) {
-    var list = [], errors = [];
-    var r = readDir(root);
-    if (!r.ok) {
-      errors.push(root + ' — ' + r.msg);
-      return { list: list, errors: errors };
-    }
-
-    var names = r.data.slice().sort(function (a, b) { return a.localeCompare(b); });
-    names.forEach(function (name) {
-      if (isScript(name)) {
-        list.push({ name: stripExt(name), path: root + '/' + name, group: '' });
-        return;
-      }
-      var sub = readDir(root + '/' + name);
-      if (!sub.ok) return;
-      sub.data.slice().sort().forEach(function (n2) {
-        if (isScript(n2)) {
-          list.push({ name: stripExt(n2), path: root + '/' + name + '/' + n2, group: name });
-        }
-      });
-    });
-    return { list: list, errors: errors };
-  }
+  function scanScripts(root) { return TB.scanScripts(root, readDir); }
 
   /* ---------------- 执行 ---------------- */
   function openExtension(id, name) {
@@ -324,7 +213,8 @@ var APP_VERSION = '0.10.0';
 
     state.ext = e.list;
     state.errors = e.errors.concat(s.errors);
-    state.diag = e.log || [];
+    state.diag = (e.log || []).slice();
+    if (s.missing) state.diag.push('脚本目录还不存在：' + state.root + '（点左下「目录」选一个）');
     state.scripts = s.list;
 
     safeSet(LS_ROOT, state.root);

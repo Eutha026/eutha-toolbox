@@ -188,7 +188,7 @@ def bump(version):
 
 # ---------------------------------------------------------------- 3. 自测
 def selftest():
-    for name in ("tests/core-test.js", "tests/update-test.js", "tests/smoke.js"):
+    for name in ("tests/core-test.js", "tests/scan-test.js", "tests/update-test.js", "tests/smoke.js"):
         say(f"  跑 {name} …")
         p = run([NODE, str(ROOT / name)], check=False)
         out = (p.stdout or "") + (p.stderr or "")
