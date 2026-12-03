@@ -1,6 +1,6 @@
 /* 插件收纳工具箱 · CEP 面板
    By Eutha & 大肥鱼施工队 */
-var APP_VERSION = '1.0.3';
+var APP_VERSION = '1.0.4';
 (function () {
   'use strict';
 

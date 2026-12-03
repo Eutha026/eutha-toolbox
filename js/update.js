@@ -25,8 +25,13 @@
   var TBUpdate = {
     NODE: !!node,
     endpoints: [
-      'https://raw.githubusercontent.com/Eutha026/eutha-toolbox/main/version.json',
-      'https://cdn.jsdelivr.net/gh/Eutha026/eutha-toolbox@main/version.json'
+      /* 第 1 个源是「Release 资产」：github.com 主机，302 到 objects.githubusercontent，
+         国内可直连性最好；Release 里同时上传 version.json，发版即同步。
+         第 2/3 个源是仓库里的 version.json（/raw/ 会 302 到 raw.githubusercontent）。
+         jsDelivr 对分支有长缓存（曾把清单缓存成两周前的旧版本），已弃用。 */
+      'https://github.com/Eutha026/eutha-toolbox/releases/latest/download/version.json',
+      'https://github.com/Eutha026/eutha-toolbox/raw/main/version.json',
+      'https://raw.githubusercontent.com/Eutha026/eutha-toolbox/main/version.json'
     ],
     timeout: 6000,   /* raw.githubusercontent 冷启动偶尔要 2~4 秒 */
     _meta: null,
@@ -131,7 +136,7 @@
         TBUpdate.state = 'error';
         return cb(lastErr || new Error('所有更新源都不可用'));
       }
-      var u = urls[i++];
+      var u = urls[i++] + (urls[i - 1].indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
       getText(u, function (err, txt) {
         if (err) return tryNext(err);
         var meta = parseJSON(txt);

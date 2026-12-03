@@ -298,6 +298,21 @@ def gh_release(version, zip_path, notes):
     return url
 
 
+def upload_manifest_asset(version):
+    """把回填好 sha256 的 version.json 作为 Release 资产上传。
+
+    面板的更新检查第一个源就是 releases/latest/download/version.json：
+    github.com 主机在国内可直连性比 raw.githubusercontent 好得多。
+    """
+    tag = f"v{version}"
+    v = ROOT / "version.json"
+    r = run([GH, "release", "upload", tag, str(v), "--clobber"], check=False)
+    if r.returncode == 0:
+        say("version.json 已作为 Release 资产上传")
+    else:
+        say("! version.json 资产上传失败（面板仍可退回仓库内的清单）")
+
+
 def write_manifest_json(version, zip_path, notes):
     v = ROOT / "version.json"
     data = json.loads(read(v))
@@ -347,6 +362,7 @@ def main():
     git_publish(args.version, zip_path)
     url = gh_release(args.version, zip_path, args.notes)
     write_manifest_json(args.version, zip_path, args.notes)
+    upload_manifest_asset(args.version)
     say("")
     say(f"✅ 发布完成：https://github.com/{OWNER}/{REPO}/releases/tag/v{args.version}")
     say(f"下载直链：{url}")

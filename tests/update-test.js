@@ -52,14 +52,15 @@ const meta = {
 /* ---------- 起本地服务器 ---------- */
 const hits = [];
 const server = http.createServer((req, res) => {
-  hits.push(req.url);
-  if (req.url === '/version.json') {
+  var path = req.url.split('?')[0];   /* 清单请求会带 ?t= 时间戳 */
+  hits.push(path);
+  if (path === '/version.json') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify(meta));
-  } else if (req.url === '/eutha-toolbox.zip') {
+  } else if (path === '/eutha-toolbox.zip') {
     res.writeHead(200, { 'Content-Type': 'application/zip', 'Content-Length': zipBuf.length });
     res.end(zipBuf);
-  } else if (req.url === '/bad.zip') {
+  } else if (path === '/bad.zip') {
     res.writeHead(200, { 'Content-Type': 'application/zip' });
     res.end(Buffer.from('not a real zip'));
   } else {
