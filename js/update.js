@@ -25,12 +25,14 @@
   var TBUpdate = {
     NODE: !!node,
     endpoints: [
-      /* 第 1 个源是「Release 资产」：github.com 主机，302 到 objects.githubusercontent，
-         国内可直连性最好；Release 里同时上传 version.json，发版即同步。
-         第 2/3 个源是仓库里的 version.json（/raw/ 会 302 到 raw.githubusercontent）。
-         jsDelivr 对分支有长缓存（曾把清单缓存成两周前的旧版本），已弃用。 */
+      /* 1) GitHub Pages：自家域名、随 push 秒级更新，实测国内 0.45s 可直连。
+         2) jsDelivr 的 @latest：速度好，但别名刷新有延迟（实测新发版后数分钟仍指向上一版）。
+         3) Release 资产：github.com 主机，302 到 objects.githubusercontent，国内常超时。
+         4) 仓库清单：/raw/ 再跳 raw.githubusercontent，国内基本不可直连。
+         注意：@main 分支路径曾被 jsDelivr 缓存成两周前的旧版本，永远不要再用。 */
+      'https://eutha026.github.io/eutha-toolbox/version.json',
+      'https://cdn.jsdelivr.net/gh/Eutha026/eutha-toolbox@latest/version.json',
       'https://github.com/Eutha026/eutha-toolbox/releases/latest/download/version.json',
-      'https://github.com/Eutha026/eutha-toolbox/raw/main/version.json',
       'https://raw.githubusercontent.com/Eutha026/eutha-toolbox/main/version.json'
     ],
     timeout: 6000,   /* raw.githubusercontent 冷启动偶尔要 2~4 秒 */

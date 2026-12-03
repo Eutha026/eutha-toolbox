@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <ExtensionManifest Version="7.0" ExtensionBundleId="com.eutha.toolbox"
-    ExtensionBundleVersion="1.0.4" ExtensionBundleName="插件收纳工具箱"
+    ExtensionBundleVersion="1.0.5" ExtensionBundleName="插件收纳工具箱"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ExtensionList>
-    <Extension Id="com.eutha.toolbox.panel" Version="1.0.4" />
+    <Extension Id="com.eutha.toolbox.panel" Version="1.0.5" />
   </ExtensionList>
   <ExecutionEnvironment>
     <HostList>

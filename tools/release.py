@@ -319,6 +319,7 @@ def write_manifest_json(version, zip_path, notes):
     data.update({
         "version": version,
         "zip": f"https://github.com/{OWNER}/{REPO}/releases/latest/download/{zip_path.name}",
+        "zipFallback": f"https://{OWNER.lower()}.github.io/{REPO}/dist/{zip_path.name}",
         "sha256": sha256_of(zip_path),
         "size": zip_path.stat().st_size,
         "notes": notes or data.get("notes", ""),
